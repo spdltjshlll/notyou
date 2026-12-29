@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOT YOU 네가 아닌 너</title>
+<meta name="description" content="밤마다 〇〇이 문을 두드린다. 그게 정말 〇〇일까? 최애와 7일을 버티는 도플갱어 아포칼립스 게임">
+<meta property="og:type" content="website"><meta property="og:title" content="NOT YOU: 네가 아닌 너"><meta property="og:description" content="밤마다 〇〇이 문을 두드린다. 그게 정말 〇〇일까?">
+<meta property="og:url" content="https://spdltjshlll.github.io/notyou/"><meta property="og:image" content="https://spdltjshlll.github.io/notyou/notyou-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308080a'/%3E%3Cg fill='none' stroke-width='10'%3E%3Ccircle cx='50' cy='30' r='14' stroke='%23ff5449'/%3E%3Ccircle cx='50' cy='69' r='14' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=29">
+</head>
+<body>
+<div id="grain"></div><div id="close"></div><div id="over"></div>
+
+<main id="home">
+<div class="hero">
+<canvas id="tw1" aria-hidden="true"></canvas><canvas id="tw2" class="neon" aria-hidden="true"></canvas>
+<h1 id="logo" aria-label="NOT YOU"><span class="neon" aria-hidden="true"><i>N</i><i>O</i><i>T</i></span><span aria-hidden="true"><i>Y</i><i>O</i><i>U</i></span></h1>
+<p>네가 아닌 너</p>
+</div>
+<div class="floor">
+<canvas id="fl1" aria-hidden="true"></canvas><canvas id="fl2" class="neon" aria-hidden="true"></canvas>
+<p>밤마다 〇〇이 문을 두드린다.<br>그게 정말 〇〇일까?</p>
+<button class="btn on" id="goMain"></button>
+<div class="links"><button id="goNew">새로 시작하기</button><button id="goDemo">예시로 해보기</button><button id="goRule">규칙</button><button id="goEnds"></button></div>
+</div>
+</main>
+
+<main id="setup" hidden>
+<div class="bar"><button data-go="home">뒤로</button><h2>준비</h2><span style="width:36px"></span></div>
+<section>
+<h2>둘의 서사</h2>
+<p>최애랑 대화하던 방에 OOC를 보내면, 둘한테 정말 중요했던 사건만 골라 시간순으로 정리해줘요. 나온 답을 통째로 붙여넣으세요.</p>
+<button class="btn" id="copyOoc">OOC 복사하기</button>
+<details class="raw"><summary>OOC 내용 보기</summary><pre id="ooc"></pre></details>
+<textarea id="paste" aria-label="OOC 답변 붙여넣기" placeholder="나온 답을 여기에 붙여넣기"></textarea>
+<p id="msg" role="status"></p>
+<div id="mine" hidden>
+<label for="nick">게임에서 부를 이름</label><input type="text" id="nick" maxlength="20" autocomplete="off">
+<ol id="evs"></ol>
+<p id="oldQ" style="margin-top:14px" hidden></p>
+<p style="color:var(--dim);margin-bottom:14px">여기 적힌 게 게임의 정답이에요. 틀린 게 있으면 고쳐주세요. 사건이 모자라면 더 뽑아서 위 칸에 또 붙여넣으세요. 알아서 합쳐져요.</p>
+<button class="btn" id="copyMore">사건 더 뽑는 OOC 복사하기</button>
+<details class="raw"><summary>OOC 내용 보기</summary><pre id="more"></pre></details>
+<div class="links"><button id="wipe">넣은 서사 전부 지우기</button></div>
+</div>
+</section>
+<section>
+<h2>최애 얼굴</h2>
+<div class="pick" id="slots"><button data-n="0"><b>곁에 있을 때</b><small></small></button><button data-n="1"><b>문밖에 있을 때</b><small></small></button></div>
+<p id="faceTip"></p>
+<div id="cropBox" hidden><div id="crop"><canvas id="cropC" role="img" aria-label="최애 사진"></canvas></div><input type="range" id="zoom" min="0" max="100" step="any" aria-label="얼굴 크기"></div>
+<button class="btn" id="keep" style="margin-bottom:8px" hidden></button>
+<div class="btn file"><span id="fileText">사진 고르기</span><input type="file" id="photo" accept="image/*" aria-labelledby="fileText"></div>
+<div class="links"><button id="noPhoto" hidden>사진 빼기</button></div>
+<p style="margin:10px 0 0">배경이 없는 사진이면 은신처에 진짜 서 있는 것처럼 나와요. 휴대폰 갤러리에서 최애를 꾹 누르면 배경을 뺀 사진으로 저장할 수 있어요.</p>
+</section>
+<section>
+<h2>난이도</h2>
+<p></p>
+<div id="mode"><button data-h="0"><b>쉬움</b><small>시간 제한 없음<br>티 나는 거짓말</small></button><button data-h="1"><b>기본</b><small>60초에서 점점 줄어듦<br>있었던 일을 뒤집어 속임</small></button><button data-h="2"><b>악몽</b><small>30초, 확인 두 번<br>물건까지 바꿔 속임</small></button></div>
+</section>
+<div class="dock"><button class="btn on" id="start">시작하기</button></div>
+</main>
+
+<main id="intro" hidden>
+<canvas data-p="radio" aria-hidden="true"></canvas>
+<div id="cast" aria-live="polite"></div>
+<div id="rules" hidden>
+<p>구조대가 올 때까지 이것만 기억하십시오.</p>
+<ol><li>진짜는 둘 사이의 일을 절대 틀리지 않습니다.</li><li>가짜도 웬만한 건 맞힙니다. 전에 물어본 질문은 이미 답을 압니다.</li><li>그래도 새로운 걸로 끝까지 확인하면, 하룻밤에 한 번은 반드시 틀립니다. <span id="ruleL"></span></li><li>가짜는 이미 안에 들어와 있을 수 있습니다.</li><li id="ruleT">밤에는 문틈의 빛이 꺼지기 전에 고르십시오. 밤이 갈수록 빨리 꺼지고, 꺼지면 문은 잠긴 채로 밤이 지납니다.</li></ol>
+<button class="btn on" id="lock">문을 잠근다</button>
+<small>소리를 켜면 더 무서워요. 갑자기 큰 소리가 날 수 있어요.</small>
+</div>
+<button id="snd2"></button><button id="skip">건너뛰기</button>
+</main>
+
+<main id="game" hidden>
+<div id="stage"></div>
+<div id="hurt"></div>
+<div class="hud">
+<div class="top"><h1 id="when"></h1><button id="noteBtn" aria-expanded="false">노트</button><button id="snd"></button><button data-go="home">나가기</button></div>
+<div id="stat"></div>
+<div id="fuse" hidden><i></i><b id="sec"></b></div>
+</div>
+<div id="desk">
+<div id="say" tabindex="-1" hidden><div id="who" hidden></div><div id="story"></div><button id="next" aria-label="다음" hidden>▼</button></div>
+<div id="acts"></div>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+</main>
+
+<main id="end" hidden>
+<img id="shot" alt="">
+<button class="btn on" id="save">이미지 저장</button>
+<p class="tip" id="saveTip">저장이 안 되면 이미지를 길게 눌러보세요.</p>
+<div class="links"><button id="copyEnd">글로 복사</button><button id="again">다시 버티기</button><button data-go="home">처음으로</button></div>
+<section id="truth"></section>
+<div class="links" style="margin-top:22px"><button id="endEnds"></button></div>
+</main>
+
+<div id="note" role="dialog" aria-modal="true" aria-label="노트" hidden><div class="page" tabindex="-1"><canvas data-p="paper" aria-hidden="true"></canvas><div id="noteIn"></div></div><button class="btn" id="noteX">노트 덮기</button></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="엔딩 모음" hidden><main><div class="bar"><h2 id="sheetH"></h2><button id="sheetX">닫기</button></div><ol id="sheetL"></ol></main></div>
+
+<script src="words.js?v=29"></script><script src="draw.js?v=29"></script><script src="rules.js?v=29"></script><script src="play.js?v=29"></script><script src="game.js?v=29"></script>
+</body>
+</html>
